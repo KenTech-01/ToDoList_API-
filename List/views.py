@@ -1,21 +1,7 @@
-from django.shortcuts import render
-from django.shortcuts import render
-from rest_framework import generics
-from .serializers import * 
-from .models import *
+from rest_framework import viewsets
+from .serializers import ToDoSerializer
+from .models import ToDo
 
-class ListTodo(generics.ListAPIView):      
-    queryset = ToDo.objects.all()
-    serializer_class = ToDoSerializer
-
-class DetailTodo(generics.RetrieveUpdateAPIView):
-    queryset = ToDo.objects.all()
-    serializer_class = ToDoSerializer
-
-class CreateTodo(generics.CreateAPIView):
-    queryset = ToDo.objects.all()
-    serializer_class = ToDoSerializer
-
-class DeleteTodo(generics.DestroyAPIView):
+class TodoViewSet(viewsets.ModelViewSet):
     queryset = ToDo.objects.all()
     serializer_class = ToDoSerializer
